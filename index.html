@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFlow</title>
+<style>
+/* 1. Whole page */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f7f8fc; color: #14182b; }
+main { max-width: 1100px; margin: auto; padding: 24px; }
+a { text-decoration: none; color: inherit; }
+
+/* 2. Top menu */
+nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 7%; background: white; }
+nav a { padding: 8px 12px; border-radius: 8px; }
+
+/* 3. Buttons and inputs */
+button, .btn, input { border: 1px solid #ddd; border-radius: 8px; padding: 10px 16px; }
+button, .btn { background: white; color: #5b3df5; cursor: pointer; }
+button.main, nav a.on { background: #5b3df5; color: white; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+input { flex: 1; }
+
+/* 4. Layout */
+.two { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+.grid, .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.cats { grid-template-columns: 1fr 1fr; }
+@media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+
+/* 5. Cards and lists */
+.card { background: white; border: 1px solid #ddd; border-radius: 12px; padding: 16px; }
+.item img { width: 100%; height: 200px; object-fit: cover; }
+.row, .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #eee; }
+.row p { flex: 1; }
+.row small { display: block; }
+.row img { width: 70px; height: 48px; object-fit: cover; }
+[hidden] { display: none; }
+
+/* 6. Big banner */
+.hero { min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 24px; border-radius: 12px; color: white; background: linear-gradient(transparent, black), url("images/music.jpg") center / cover; }
+
+/* 7. Colored labels */
+.tag { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 13px; }
+.blue { background: #e9efff; color: #2438c9; }
+.green { background: #e4f7ee; color: #08714a; }
+.orange { background: #fff0e2; color: #a14d08; }
+.purple { background: #efeaff; color: #5b3df5; }
+.red { background: #ffe8ec; color: #d01f3c; }
+
+/* 8. Login box */
+.login { max-width: 320px; margin: auto; display: flex; flex-direction: column; gap: 10px; }
+.login input { flex: none; }
+</style>
+</head>
+<body>
+  <nav>
+    <b>🎓 CampusFlow</b>
+    <div><a href="#" class="on" onclick="show('index'); return false">Home</a><a href="#" onclick="show('events'); return false">Events</a><a href="#" onclick="show('lost-found'); return false">Lost &amp; Found</a><a href="#">Reports</a></div>
+    <span><button class="main" onclick="show('login')">Login</button> <button class="red">Emergency</button></span>
+  </nav>
+
+<!-- ===== index page ===== -->
+<main class="page" id="index">
+<h1>Welcome</h1>
+<p>Here is what is happening at Varendra University today.</p>
+<div class="two">
+  <section class="hero"><span class="tag red">Live now</span><h2>VU Music Fest 2026</h2><p>Central Field, 4:00 PM to 8:00 PM</p><a class="btn" href="#" onclick="show('events'); return false">Join event →</a></section>
+  <section class="card"><h2>Quick actions</h2>
+    <div class="row"><p><b>Report an issue</b><small>Classroom, lab or facilities</small></p>›</div>
+    <div class="row"><p><b>Post a lost or found item</b><small>Share item details and location</small></p>›</div>
+    <div class="row"><p><b>Report a safety concern</b><small>Anonymous reporting available</small></p>›</div>
+    <div class="row"><p><b>Browse campus events</b><small>Workshops, talks and sports</small></p>›</div>
+  </section>
+  <section class="card"><h2>Upcoming events</h2>
+    <div class="row"><img src="images/robot.jpg" alt=""><p><b>AI &amp; Robotics Workshop</b><small>27 Dec, 10:00 AM, CSE Lab 302</small></p><span class="tag blue">Workshop</span></div>
+    <div class="row"><img src="images/career.jpg" alt=""><p><b>Career Talk: Life After Graduation</b><small>28 Dec, 2:30 PM, Main Auditorium</small></p><span class="tag green">Seminar</span></div>
+    <div class="row"><img src="images/football.jpg" alt=""><p><b>Interdepartmental Football Cup</b><small>30 Dec, 3:00 PM, Central Field</small></p><span class="tag orange">Sports</span></div>
+  </section>
+  <section class="card"><h2>Lost &amp; Found</h2>
+    <div class="row"><img src="images/backpack.jpg" alt=""><p><b>Black backpack</b><small>Central Library</small></p><span class="tag green">Found</span></div>
+    <div class="row"><img src="images/earbuds.jpg" alt=""><p><b>Wireless earbuds</b><small>CSE Building</small></p><span class="tag orange">Lost</span></div>
+    <div class="row"><img src="images/bottle.jpg" alt=""><p><b>Water bottle</b><small>Cafeteria</small></p><span class="tag green">Found</span></div>
+  </section>
+</div>
+  </main>
+
+<!-- ===== events page ===== -->
+<main class="page" id="events" hidden>
+<h1>Campus events</h1>
+<p>Find seminars, workshops and activities across campus.</p>
+<div class="bar"><input class="search" oninput="filterCards()" placeholder="Search events..."><button class="filter main" onclick="pick(this, 'all'); return false">All events</button><button class="filter" onclick="pick(this, 'Workshop'); return false">Workshops</button><button class="filter" onclick="pick(this, 'Seminar'); return false">Seminars</button><button class="filter" onclick="pick(this, 'Sports'); return false">Sports</button></div>
+<div class="two">
+  <section class="hero"><span class="tag red">Live now</span><h2>VU Music Fest 2026</h2><p>Central Field, 4:00 PM to 8:00 PM</p></section>
+  <section class="card"><h2>About this event</h2>
+    <p>Live performances by student bands and the VU Music Club.</p><p class="line">Organizer<b>VU Music Club</b></p><p class="line">Admission<b>Free</b></p><p class="line">Entry<b>Student ID</b></p>
+    <button onclick="save(this)">Save event</button></section>
+</div>
+<h2>Coming up this week</h2>
+<div class="grid">
+  <div class="card item" data-type="Workshop">
+    <img src="images/robot.jpg" alt="AI &amp; Robotics Workshop">
+    <small>27 Dec, 10:00 AM</small><h3>AI &amp; Robotics Workshop</h3><p>CSE Lab 302, Workshop</p>
+    <button onclick="save(this)">Save event</button>
+  </div>
+  <div class="card item" data-type="Seminar">
+    <img src="images/career.jpg" alt="Career Talk: Life After Graduation">
+    <small>28 Dec, 2:30 PM</small><h3>Career Talk: Life After Graduation</h3><p>Main Auditorium, Seminar</p>
+    <button onclick="save(this)">Save event</button>
+  </div>
+  <div class="card item" data-type="Sports">
+    <img src="images/football.jpg" alt="Interdepartmental Football Cup">
+    <small>30 Dec, 3:00 PM</small><h3>Interdepartmental Football Cup</h3><p>Central Field, Sports</p>
+    <button onclick="save(this)">Save event</button>
+  </div>
+</div>
+  </main>
+
+<!-- ===== lost-found page ===== -->
+<main class="page" id="lost-found" hidden>
+<h1>Lost &amp; Found</h1>
+<p>Find a missing item or help someone get theirs back.</p>
+<div class="bar"><input class="search" placeholder="Search items or locations..."><button class="filter main">All items</button><button class="filter">Lost</button><button class="filter">Found</button></div>
+<div class="grid">
+  <div class="card item" data-type="Found">
+    <img src="images/backpack.jpg" alt="Black backpack">
+    <span class="tag green">Found</span><h3>Black backpack</h3><p>Central Library. Left on a bench by the reading area.</p>
+  </div>
+  <div class="card item" data-type="Lost">
+    <img src="images/earbuds.jpg" alt="Wireless earbuds">
+    <span class="tag orange">Lost</span><h3>Wireless earbuds</h3><p>CSE Building. White earbuds in a charging case.</p>
+  </div>
+  <div class="card item" data-type="Found">
+    <img src="images/bottle.jpg" alt="Water bottle">
+    <span class="tag green">Found</span><h3>Water bottle</h3><p>Cafeteria. Green metal bottle left by the window.</p>
+  </div>
+  <div class="card item" data-type="Lost">
+    <img src="images/calculator.jpg" alt="Scientific calculator">
+    <span class="tag orange">Lost</span><h3>Scientific calculator</h3><p>Exam Hall 1. Black, with a blue sticker.</p>
+  </div>
+  <div class="card item" data-type="Found">
+    <img src="images/keys.jpg" alt="Set of keys">
+    <span class="tag green">Found</span><h3>Set of keys</h3><p>Main Auditorium. Three keys with a red keychain.</p>
+  </div>
+  <div class="card item" data-type="Lost">
+    <img src="images/glasses.jpg" alt="Round eyeglasses">
+    <span class="tag orange">Lost</span><h3>Round eyeglasses</h3><p>Central Field. Black frames in a brown case.</p>
+  </div>
+</div>
+  </main>
+
+<!-- ===== login page ===== -->
+<main class="page" id="login" hidden>
+  <section class="card login">
+    <h2>Student login</h2>
+    <input id="studentId" placeholder="Student ID / Email">
+    <input id="password" type="password" placeholder="Password">
+    <button class="main" onclick="login()">Login</button>
+    <p id="message"></p>
+  </section>
+</main>
+
+<script>
+// 0. Menu: show one page and hide the others
+function show(name) {
+  document.querySelectorAll(".page").forEach(page => page.hidden = page.id !== name);
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", (a.getAttribute("onclick") || "").includes("'" + name + "'")));
+  window.scrollTo(0, 0);
+  return false;
+}
+
+// 2. Save button: change the text
+function save(button) {
+  button.textContent = button.textContent === "Save event" ? "Saved" : "Save event";
+}
+
+// 3. Filter buttons: remember the choice and highlight it
+function pick(button, type) {
+  const page = button.closest(".page");
+  page.dataset.selected = type;
+  page.querySelectorAll(".filter").forEach(b => b.classList.remove("main"));
+  button.classList.add("main");
+  filterCards();
+}
+
+// 4. Show only cards that match both the search and the filter
+function filterCards() {
+  const page = document.querySelector(".page:not([hidden])"); // the page on screen
+  const text = page.querySelector(".search").value.toLowerCase();
+  const selected = page.dataset.selected || "all";
+
+  page.querySelectorAll(".item").forEach(card => {
+    const matchesText = card.textContent.toLowerCase().includes(text);
+    const matchesType = selected === "all" || card.dataset.type === selected;
+    card.hidden = !(matchesText && matchesType);
+  });
+}
+
+
+// Login (demo only: it just checks that both boxes are filled)
+function login() {
+  const id = document.getElementById("studentId").value;
+  const password = document.getElementById("password").value;
+  document.getElementById("message").textContent =
+    id && password ? "Logged in (demo)" : "Please fill in both boxes";
+}
+</script>
+</body>
+</html>
